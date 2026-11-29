@@ -274,3 +274,94 @@ if (contact) {
     location.href = `${contact.getAttribute("action")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const hoverPointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+function setupSlideshow(slideshow) {
+  const slides = [...slideshow.querySelectorAll(".slide-image")];
+  const controls = slideshow.querySelector("[data-slide-controls]");
+  const playback = controls.querySelector("[data-slide-toggle]");
+  const count = controls.querySelector("[data-slide-count]");
+  const status = controls.querySelector("[data-slide-status]");
+  const interval = Number(slideshow.dataset.slideshow);
+  let current = 0;
+  let requested = 0;
+  let timer;
+  let visible = !("IntersectionObserver" in window);
+  let hovered = hoverPointer.matches && slideshow.matches(":hover");
+  let playing = !reducedMotion.matches;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && visible && !hovered && !document.hidden) {
+      timer = setTimeout(() => select(1), interval);
+    }
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    playback.classList.toggle("is-paused", !playing);
+    playback.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+    schedule();
+  }
+
+  async function select(direction, manual = false) {
+    clearTimeout(timer);
+    requested = (requested + direction + slides.length) % slides.length;
+    const index = requested;
+    const slide = slides[index];
+    slide.loading = "eager";
+    try {
+      await slide.decode();
+    } catch {
+      if (index === requested) {
+        if (manual) status.textContent = "This jewellery photo could not be loaded.";
+        schedule();
+      }
+      return;
+    }
+    if (index !== requested) return;
+
+    slides[current].classList.remove("is-active");
+    slides[current].setAttribute("aria-hidden", "true");
+    current = index;
+    slide.classList.add("is-active");
+    slide.removeAttribute("aria-hidden");
+    count.textContent = `${current + 1} / ${slides.length}`;
+    if (manual) status.textContent = `Image ${current + 1} of ${slides.length}. ${slide.alt}`;
+    schedule();
+  }
+
+  controls.hidden = false;
+  setPlaying(playing);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.2;
+      schedule();
+    }, { threshold: 0.2 });
+    observer.observe(slideshow);
+  }
+  slideshow.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    hovered = true;
+    schedule();
+  });
+  slideshow.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
+    hovered = false;
+    schedule();
+  });
+  slideshow.addEventListener("focusin", event => {
+    if (event.target.matches(":focus-visible")) setPlaying(false);
+  });
+  controls.querySelector("[data-slide-prev]").addEventListener("click", () => select(-1, true));
+  controls.querySelector("[data-slide-next]").addEventListener("click", () => select(1, true));
+  playback.addEventListener("click", () => setPlaying(!playing));
+  document.addEventListener("visibilitychange", schedule);
+  reducedMotion.addEventListener("change", event => {
+    if (event.matches) setPlaying(false);
+  });
+}
+
+document.querySelectorAll("[data-slideshow]").forEach(setupSlideshow);
