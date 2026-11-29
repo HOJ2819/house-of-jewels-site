@@ -1,31 +1,30 @@
-HOUSE OF JEWELS — STATIC WEBSITE
-================================
+House of Jewels
+===============
 
-Files:
-- index.html       Main responsive website
-- styles.css       Styling and mobile layout
-- script.js        Small navigation/year script
-- privacy.html     Starter privacy notice
+A static jewellery showcase for GitHub Pages. Purchases take place on Amazon India.
+Serve the repository with any static web server. There is no build step.
+When publishing with GitHub Pages, serve the repository root and keep paths relative.
 
-PREVIEW
-Open index.html in a modern browser.
+Pages
+-----
+index.html            Home
+products.html         Collections, filtering and price sorting
+product-detail.html   Product page selected by ?id=PRODUCT_ID
+about.html            Brand story
+care.html             Jewellery care and styling
+contact.html          Email draft form, WhatsApp and Amazon order support
+faq.html              Frequently asked questions
+policies.html         Privacy policy and terms
+privacy.html          Entry point for links to the previous privacy page
 
-PUBLISH FOR FREE
-One straightforward option is GitHub Pages:
-1. Create/sign in to a GitHub account.
-2. Create a new PUBLIC repository (for example: house-of-jewels-site).
-3. Upload index.html, styles.css, script.js and privacy.html to the repository root.
-4. In repository Settings -> Pages, choose deployment from the main branch and root folder.
-5. Wait for GitHub Pages to publish and copy the exact HTTPS URL it provides.
-6. Open the published URL on desktop and mobile and test every link.
+Catalogue
+---------
+Edit js/products.js to add a piece or change a price. Keep each id unique and
+stable because it is used in product detail links. Provide a name, category,
+finish, full description, details, image paths with alt text and the matching
+Amazon India product URL. Add optional collection tags under edits. Enter
+sellingPrice and mrp as INR numbers. Leave discountPercent as null to calculate
+the rounded saving automatically. Unknown prices should be null.
 
-A free host may provide a subdomain such as username.github.io/house-of-jewels-site/.
-You do not need to buy a domain for this first version.
-
-IMPORTANT BEFORE PUBLISHING
-- Confirm that Official.HOJ19@gmail.com is the correct public contact email.
-- Confirm that all descriptions accurately represent House Of Jewels.
-- Add only genuine business facts, product images and claims. The decorative artwork is CSS-generated and does not claim to depict actual inventory.
-- Review privacy.html against your real data practices and the host's terms. It is a starter notice, not legal advice.
-- This website does not process orders or payments and does not include a customer enquiry form.
-- Publishing this website does NOT guarantee Amazon SP-API approval. Amazon decides whether the URL and profile satisfy its requirements.
+Product photographs live in Images/. The hero is an illustrative campaign image.
+The contact form opens an email draft in the visitor's email app.
