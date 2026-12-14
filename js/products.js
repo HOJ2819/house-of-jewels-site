@@ -75,8 +75,24 @@ window.HOJ_PRODUCTS = [
     },
     "images": [
       {
-        "src": "Images/ocean-charm-bracelet.webp",
-        "alt": "Silver-tone ocean charm bracelet with green beads, dolphins and a starfish"
+        "src": "Images/ocean-charm-white-background.webp",
+        "alt": "Ocean charm bracelet with green beads and dolphin and starfish charms on a white background"
+      },
+      {
+        "src": "Images/ocean-charm-wrist-view.webp",
+        "alt": "Model looking at the ocean charm bracelet on her wrist"
+      },
+      {
+        "src": "Images/ocean-charm-hair-styling.webp",
+        "alt": "Model styling her hair while wearing the bracelet"
+      },
+      {
+        "src": "Images/ocean-charm-wrist-closeup.webp",
+        "alt": "Close-up of the bracelet worn on the wrist"
+      },
+      {
+        "src": "Images/ocean-charm-outfit-view.webp",
+        "alt": "Ocean charm bracelet styled with a white outfit"
       }
     ],
     "amazonUrl": "https://www.amazon.in/dp/B0HW394Y6N"
