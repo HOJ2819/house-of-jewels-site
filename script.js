@@ -34,6 +34,7 @@ function price(product) {
 }
 
 function amazonLink(product, className) {
+  if (!product.amazonUrl) return "";
   return `<a class="${className}" href="${escapeHTML(product.amazonUrl)}" target="_blank" rel="noopener noreferrer">Buy on Amazon <span class="arrow" aria-hidden="true"></span></a>`;
 }
 
@@ -198,7 +199,7 @@ function renderDetail(container) {
     .slice(0, 3);
 
   container.innerHTML = `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Collections</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(product.finish)} bangles</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Collections</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(product.name)}</span></nav>
     <article class="detail-grid">
       <div class="gallery">
         <button class="gallery-main" type="button" aria-label="Enlarge product photo">
@@ -212,10 +213,10 @@ function renderDetail(container) {
         <p class="eyebrow">${escapeHTML(product.category)} · ${escapeHTML(product.finish)}</p>
         <h1>${name}</h1><p class="description">${escapeHTML(product.description)}</p>
         <div class="detail-price">${price(product)}
-          <p class="caption">${product.priceNote ? escapeHTML(product.priceNote) + " " : ""}Check Amazon for the current price and availability.</p>
+          <p class="caption">${product.priceNote ? escapeHTML(product.priceNote) + " " : ""}${product.amazonUrl ? "Check Amazon for the current price and availability." : "Amazon listing coming soon."}</p>
           ${amazonLink(product, "button")}
         </div>
-        <p class="detail-trust"><span aria-hidden="true">◇</span> Secure checkout via Amazon</p>
+        ${product.amazonUrl ? '<p class="detail-trust"><span aria-hidden="true">◇</span> Secure checkout via Amazon</p>' : ""}
         <h2>Product details</h2><dl>${specs}</dl>
         <a class="text-link" href="care.html">Jewellery care &amp; styling <span class="arrow" aria-hidden="true"></span></a>
       </div>

@@ -48,5 +48,37 @@ window.HOJ_PRODUCTS = [
       { src: "Images/silver-kashmiri-bangles.jpg", alt: "Silver-tone Kashmiri bangles with ghungroo bells" }
     ],
     amazonUrl: "https://www.amazon.in/dp/B0HRV9684T"
+  },
+  {
+    "id": "ocean-charm-bracelet",
+    "name": "Ocean Charm Bracelet with Dolphin and Starfish Charms",
+    "category": "Bracelets",
+    "edits": [
+      "Everyday Wear"
+    ],
+    "finish": "Silver-tone and green",
+    "sellingPrice": 249,
+    "mrp": null,
+    "priceNote": "Pack of 2 at ₹249. Single bracelet ₹149.",
+    "description": "Two dolphin charms, a black starfish and green marbled beads give this silver-tone bracelet a coastal touch.",
+    "details": {
+      "Pack options": "Pack of 1 — ₹149 · Pack of 2 — ₹249",
+      "Material": "Metal alloy",
+      "Metal type": "Stainless steel",
+      "Weight per bracelet": "20 g",
+      "Item length": "6 cm",
+      "Chain length": "6 cm",
+      "Dimensions": "6 × 6 × 6.5 cm",
+      "Bead size": "1.2 cm",
+      "Thickness": "0.5 cm",
+      "Band width": "0.4 cm"
+    },
+    "images": [
+      {
+        "src": "Images/ocean-charm-bracelet.webp",
+        "alt": "Silver-tone ocean charm bracelet with green beads, dolphins and a starfish"
+      }
+    ],
+    "amazonUrl": null
   }
 ];
