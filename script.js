@@ -213,7 +213,8 @@ function renderDetail(container) {
         <p class="eyebrow">${escapeHTML(product.category)} · ${escapeHTML(product.finish)}</p>
         <h1>${name}</h1><p class="description">${escapeHTML(product.description)}</p>
         <div class="detail-price">${price(product)}
-          <p class="caption">${product.priceNote ? escapeHTML(product.priceNote) + " " : ""}${product.amazonUrl ? "Check Amazon for the current price and availability." : "Amazon listing coming soon."}</p>
+          ${product.details["Pack options"] ? `<p aria-label="Pack prices"><strong><mark>${product.details["Pack options"].split(" · ").map(escapeHTML).join("</mark><br><mark>")}</mark></strong></p>` : ""}
+          <p class="caption">${product.priceNote && !product.details["Pack options"] ? escapeHTML(product.priceNote) + " " : ""}${product.amazonUrl ? "Check Amazon for the current price and availability." : "Amazon listing coming soon."}</p>
           ${amazonLink(product, "button")}
         </div>
         ${product.amazonUrl ? '<p class="detail-trust"><span aria-hidden="true">◇</span> Secure checkout via Amazon</p>' : ""}
