@@ -58,7 +58,7 @@ window.HOJ_PRODUCTS = [
     ],
     "finish": "Silver-tone and green",
     "sellingPrice": 269,
-    "mrp": null,
+    "mrp": 599,
     "priceNote": "Pack of 2 at ₹269. Single bracelet ₹149.",
     "description": "Two dolphin charms, a black starfish and green marbled beads give this silver-tone bracelet a coastal touch.",
     "details": {
