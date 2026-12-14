@@ -57,12 +57,12 @@ window.HOJ_PRODUCTS = [
       "Everyday Wear"
     ],
     "finish": "Silver-tone and green",
-    "sellingPrice": 249,
+    "sellingPrice": 269,
     "mrp": null,
-    "priceNote": "Pack of 2 at ₹249. Single bracelet ₹149.",
+    "priceNote": "Pack of 2 at ₹269. Single bracelet ₹149.",
     "description": "Two dolphin charms, a black starfish and green marbled beads give this silver-tone bracelet a coastal touch.",
     "details": {
-      "Pack options": "Pack of 1 — ₹149 · Pack of 2 — ₹249",
+      "Pack options": "Pack of 1 — ₹149 · Pack of 2 — ₹269",
       "Material": "Metal alloy",
       "Metal type": "Stainless steel",
       "Weight per bracelet": "20 g",
@@ -79,6 +79,6 @@ window.HOJ_PRODUCTS = [
         "alt": "Silver-tone ocean charm bracelet with green beads, dolphins and a starfish"
       }
     ],
-    "amazonUrl": null
+    "amazonUrl": "https://www.amazon.in/dp/B0HW394Y6N"
   }
 ];
