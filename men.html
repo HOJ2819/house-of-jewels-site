@@ -8,8 +8,10 @@
   <title>Men &amp; Boys Collection | House of Jewels</title>
   <link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261222-mens">
+  <link rel="stylesheet" href="mens-motion.css?v=20261222-motion">
   <script src="js/products.js?v=20261222-mens" defer></script>
   <script src="script.js?v=20261222-mens" defer></script>
+  <script src="js/mens-motion.js?v=20261222-motion" defer></script>
   <noscript><style>@media(max-width:960px){.site-header .menu-toggle{display:none}.site-header #primary-nav{display:flex}}</style></noscript>
 </head>
 <body class="mens-page" data-look="all">
@@ -39,9 +41,21 @@
           <a class="button mens-cta" href="#mens-collection">Shop the collection <span class="arrow" aria-hidden="true"></span></a>
           <div class="mens-hero-finish" aria-label="Featured finishes"><span title="Onyx black"></span><span title="Steel silver"></span><span title="Gold tone"></span></div>
         </div>
-        <div class="mens-hero-photo">
-          <img src="https://m.media-amazon.com/images/I/61CzuZrIYNL.jpg" alt="Model wearing a black square-stone stud from the House of Jewels collection" fetchpriority="high">
-          <div class="mens-photo-label"><span>THE STUD EDIT</span><a href="product-detail.html?id=stud-earrings-combo&amp;collection=men">Explore the look <span class="arrow" aria-hidden="true"></span></a></div>
+        <div class="mens-hero-photo" data-mens-rotation="4000" role="region" aria-label="Men's jewellery campaign">
+          <div class="mens-rotation-media ">
+          <img class="mens-rotation-slide is-active" src="https://m.media-amazon.com/images/I/61CzuZrIYNL.jpg" alt="Male model wearing the black square-stone stud" data-caption="THE STUD EDIT" data-campaign-look="onyx" fetchpriority="high">
+          <img class="mens-rotation-slide is-collage" src="https://m.media-amazon.com/images/I/71V-9l2BukL.jpg" alt="Six earring designs worn by a male model in silver-tone, gold-tone and black" data-caption="SIX SIGNATURE STYLES" data-campaign-look="gold" aria-hidden="true" loading="eager" decoding="async">
+          <img class="mens-rotation-slide" src="https://m.media-amazon.com/images/I/61XMEzmVvEL.jpg" alt="Second male model wearing a black square-stone stud" data-caption="MODERN MINIMAL" data-campaign-look="steel" aria-hidden="true" loading="eager" decoding="async">
+          <img class="mens-rotation-slide is-collage" src="https://m.media-amazon.com/images/I/71QVGl4rZoL.jpg" alt="Male model wearing different stud designs from the combo" data-caption="THE EVERYDAY EDIT" data-campaign-look="midnight" aria-hidden="true" loading="eager" decoding="async">
+          <div class="mens-rotation-controls" role="group" aria-label="Campaign photo controls" hidden>
+          <button type="button" class="mens-rotation-dot" data-rotation-dot="0" aria-label="Show photo 1" aria-current="true"><span></span></button>
+          <button type="button" class="mens-rotation-dot" data-rotation-dot="1" aria-label="Show photo 2" ><span></span></button>
+          <button type="button" class="mens-rotation-dot" data-rotation-dot="2" aria-label="Show photo 3" ><span></span></button>
+          <button type="button" class="mens-rotation-dot" data-rotation-dot="3" aria-label="Show photo 4" ><span></span></button>
+          <button type="button" class="mens-rotation-toggle" data-rotation-toggle aria-label="Pause slideshow" title="Pause slideshow"><span data-rotation-icon>Ⅱ</span></button>
+        </div>
+        </div>
+          <div class="mens-photo-label"><span data-rotation-caption>THE STUD EDIT</span><a href="product-detail.html?id=stud-earrings-combo&amp;collection=men">Explore the look <span class="arrow" aria-hidden="true"></span></a></div>
         </div>
       </div>
     </section>
