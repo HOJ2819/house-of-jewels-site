@@ -254,7 +254,7 @@ addEventListener("scroll", compactHeader, { passive: true });
 
 document.querySelectorAll("[data-year]").forEach(node => { node.textContent = new Date().getFullYear(); });
 const featured = document.querySelector("[data-featured]");
-if (featured) renderCards(featured, products.slice(0, 4));
+if (featured) renderCards(featured, products.slice(0, 5));
 const catalog = document.querySelector("[data-catalog]");
 if (catalog) setupCatalog(catalog);
 const detail = document.querySelector("[data-product-detail]");
