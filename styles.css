@@ -230,7 +230,7 @@ a.style-card:hover { border-color: #ad7e68; }
   .story-grid { grid-template-columns: 1.1fr 0.9fr; }
   .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 840px) {
+@media (max-width: 960px) {
   .header-inner { min-height: 64px; }
   .menu-toggle { display: block; }
   #primary-nav { display: none; flex: 0 0 100%; align-items: stretch; gap: 0; flex-direction: column; padding-block: 0.3rem 0.7rem; }
@@ -328,3 +328,111 @@ a.style-card:hover { border-color: #ad7e68; }
     }
   }
 }
+
+/* Men's collection — separate editorial palette and catalogue. */
+.mens-page {
+  color-scheme: dark;
+  --ivory: #111418; --paper: #1b1f25; --blush: #252c34;
+  --ink: #f2f3f4; --muted: #bcc3cc; --wine: #dce2e8; --gold: #d5b988;
+  --champagne: #d5b988; --line: #343d48; --mens-accent: #c9d0d8;
+  --mens-glow: #303b49;
+  background: var(--ivory); color: var(--ink);
+}
+.mens-page[data-look="black"] { --mens-accent: #e4e5e7; --mens-glow: #27282c; }
+.mens-page[data-look="silver"] { --mens-accent: #c4d8ef; --mens-glow: #36495d; --gold: #c4d8ef; }
+.mens-page[data-look="gold"] { --mens-accent: #e7c18a; --mens-glow: #4a3b26; --gold: #e7c18a; }
+.mens-page .announcement { background: #090b0e; color: #dbe0e6; }
+.mens-page .site-header { background: #15191e; border-color: #343d48; }
+.mens-page .site-header.scrolled { background: #15191ef5; box-shadow: 0 6px 22px #0005; }
+.mens-page .menu-toggle { color: var(--ink); }
+.mens-page .button:not(.outline) { background: var(--mens-accent); color: #171a1f; border-color: var(--mens-accent); }
+.mens-page .button:not(.outline):hover { background: #fff; color: #171a1f; }
+.mens-page .button.outline { border-color: #626d7b; color: var(--ink); }
+.mens-page .button.outline:hover { background: #38414d; }
+.mens-page .finish-label { background: #1c2025ee; color: #eef1f4; border-color: #56616e; }
+.mens-page .discount { background: #323c3d; color: #d1e6d9; }
+.mens-page .price-row strong { color: #f4f5f6; }
+.mens-page .sort-label select { color: var(--ink); background: var(--paper); border-color: #576270; }
+.mens-page .site-footer { background: #090b0e; color: #dbe1e8; }
+.mens-page .site-footer .brand, .mens-page .footer-grid p, .mens-page .footer-grid a:not(.brand), .mens-page .footer-bottom { color: #c1c9d2; }
+.mens-page .footer-bottom { border-color: #3a414a; }
+.mens-page .gallery-main span, .mens-page .gallery-dialog button { background: #15191e; color: #f1f3f6; }
+.mens-page .thumbnail[aria-pressed="true"] { border-color: var(--mens-accent); }
+.mens-page :focus-visible { outline-color: #e4c88e; }
+.mens-hero {
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 86% 26%, var(--mens-glow) 0, transparent 57%), linear-gradient(120deg, #0b0e11 15%, #1b222b 100%);
+  border-bottom: 1px solid #34404c;
+  transition: background 300ms;
+}
+.mens-hero-grid {
+  display: grid; align-items: center; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  padding-block: clamp(2.8rem, 6.4vw, 5.5rem); gap: clamp(2rem, 5vw, 5.5rem);
+}
+.mens-hero-copy { min-width: 0; position: relative; }
+.mens-hero h1 { font-size: clamp(3.6rem, 6.1vw, 6.3rem); line-height: .96; letter-spacing: -.045em; }
+.mens-hero h1 em { color: var(--mens-accent); }
+.mens-hero-copy > p:not(.eyebrow) { color: #c9d0d9; margin-top: 1.2rem; max-width: 36ch; }
+.mens-hero .mens-cta, .mens-promo .mens-cta { margin-top: 1.45rem; }
+.mens-hero-finish { display: flex; align-items: center; gap: .55rem; margin-top: 1.8rem; }
+.mens-hero-finish span { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid #b6bcc4; }
+.mens-hero-finish span:nth-child(1) { background: linear-gradient(135deg,#444,#060608); }
+.mens-hero-finish span:nth-child(2) { background: linear-gradient(135deg,#fff,#a4aab3,#edf0f4); }
+.mens-hero-finish span:nth-child(3) { background: linear-gradient(135deg,#f7e1af,#ad7940,#ead3aa); }
+.mens-hero-photo { min-width: 0; position: relative; border: 1px solid #65717e; padding: 6px; background: #171b21; box-shadow: 0 25px 70px #0005; }
+.mens-hero-photo img { width: 100%; height: auto; aspect-ratio: 1.03; object-fit: cover; object-position: center 35%; }
+.mens-photo-label { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .7rem .75rem .45rem; color: #e1e6ed; }
+.mens-photo-label > span { font-size: .64rem; font-weight: 700; letter-spacing: .14em; color: #c4b18c; }
+.mens-photo-label a { font-size: .73rem; font-weight: 700; text-decoration: none; }
+.mens-catalog { padding-top: clamp(2.8rem, 5vw, 4.5rem); }
+.mens-catalog .section-heading { align-items: center; }
+.mens-catalog h2 em { color: var(--mens-accent); }
+.mens-looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.8rem; }
+.mens-look { display: flex; gap: .75rem; align-items: center; text-align: left; padding: .9rem .8rem; min-height: 84px; background: #1b2027; border: 1px solid #3c4652; color: #f0f2f5; transition: background 180ms, border-color 180ms; }
+.mens-look [class="look-swatch"] { flex: 0 0 35px; width: 35px; height: 35px; border-radius: 50%; border: 1px solid #7e8996; }
+.mens-look strong { display: block; font-size: .81rem; line-height: 1.35; }
+.mens-look small { display: block; margin-top: .15rem; font-size: .63rem; line-height: 1.45; color: #c0c7d0; }
+.mens-look:hover { background: #292f38; }
+.mens-look[aria-pressed="true"] { border-color: var(--mens-accent); box-shadow: inset 0 0 0 1px var(--mens-accent); background: #242a32; }
+.look-all .look-swatch { background: conic-gradient(#252932 0 33.333%,#bac5d2 0 66.667%,#c79c60 0 100%); }
+.look-black .look-swatch { background: linear-gradient(140deg,#4b535e,#090a0c 65%); }
+.look-silver .look-swatch { background: linear-gradient(140deg,#f7fbff,#7e8b9d,#e1e6ef); }
+.look-gold .look-swatch { background: linear-gradient(140deg,#f9e1aa,#a87333,#e5be81); }
+.mens-controls { justify-content: space-between; }
+.mens-product-grid { grid-template-columns: minmax(0, 1fr); }
+.mens-product-grid .product-card { background: #1b2027; border-color: #3c4652; }
+.mens-product-grid .product-photo { background: #fff; }
+.mens-product-grid .product-card-copy { min-width: 0; }
+.mens-product-grid .product-card h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.mens-promo { background: radial-gradient(ellipse at 80% 20%,#344152,#151a20 62%,#0c1014); color: #f4f5f7; border-block: 1px solid #455061; }
+.mens-promo-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, .55fr); align-items: center; gap: clamp(1.5rem,4vw,4rem); padding-block: clamp(1.5rem,3.7vw,3.2rem); }
+.mens-promo .eyebrow { color: #dfc48f; }
+.mens-promo h2 { font-size: clamp(2.7rem,5vw,4.6rem); }
+.mens-promo h2 em { color: #c4d0dc; }
+.mens-promo-copy p:not(.eyebrow) { color: #c9d0d9; margin-top: .75rem; max-width: 45ch; }
+.mens-promo .button { background: #d9e1e9; color: #14191f; border-color: #d9e1e9; }
+.mens-promo .button:hover { background: #fff; }
+.mens-promo-photo { border: 1px solid #6d7b89; padding: 4px; max-height: 300px; overflow: hidden; background: #1b1e22; }
+.mens-promo-photo img { width: 100%; height: 100%; max-height: 290px; aspect-ratio: 1.55; object-fit: cover; object-position: center 31%; }
+@media (min-width: 660px) {
+  .mens-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mens-product-grid:has(> .product-card:only-child) { grid-template-columns: minmax(0, 840px); }
+  .mens-product-grid > .product-card:only-child { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: stretch; }
+  .mens-product-grid > .product-card:only-child .product-photo { aspect-ratio: 1; height: 100%; }
+}
+@media (min-width: 1100px) { .mens-product-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 850px) { .mens-looks { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 680px) {
+  .mens-hero-grid, .mens-promo-grid { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
+  .mens-hero-grid { padding-block: 2.3rem; }
+  .mens-hero h1 { font-size: clamp(3rem, 12vw, 4.7rem); }
+  .mens-hero-photo img { aspect-ratio: 1.25; object-position: center 30%; }
+  .mens-hero-finish { margin-top: 1.15rem; }
+  .mens-promo-photo { max-height: 235px; }
+  .mens-promo-photo img { max-height: 225px; aspect-ratio: 1.58; }
+  .mens-look { min-height: 75px; padding: .65rem .5rem; gap: .5rem; }
+  .mens-look [class="look-swatch"] { flex-basis: 28px; width: 28px; height: 28px; }
+  .mens-look strong { font-size: .74rem; }
+  .mens-look small { font-size: .6rem; }
+}
+@media (max-width: 360px) { .mens-look small { display: none; } }

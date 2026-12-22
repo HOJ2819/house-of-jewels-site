@@ -1,5 +1,6 @@
 // Add catalogue entries here. Prices are INR numbers; use null for unknown values.
 // discountPercent defaults to the rounded saving calculated from sellingPrice and mrp.
+// For the Men & Boys section, add audience: ["men", "boys"] and mensStyles: ["black", "silver", "gold"] as appropriate.
 // Keep priceNote for dated reference prices. Remove it when replacing them.
 window.HOJ_PRODUCTS = [
   {
@@ -57,6 +58,8 @@ window.HOJ_PRODUCTS = [
   },
   {
     "id": "stud-earrings-combo",
+    "audience": ["men", "boys", "women"],
+    "mensStyles": ["black", "silver", "gold"],
     "name": "Stud Earrings Combo for Men and Women (9 Pieces)",
     "category": "Earrings",
     "edits": [

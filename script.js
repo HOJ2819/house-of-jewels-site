@@ -40,7 +40,7 @@ function amazonLink(product, className) {
 
 function card(product) {
   const photo = product.images[0];
-  const url = `product-detail.html?id=${encodeURIComponent(product.id)}`;
+  const url = `product-detail.html?id=${encodeURIComponent(product.id)}${document.body.classList.contains("mens-page") && isMensProduct(product) ? "&collection=men" : ""}`;
   return `
     <article class="product-card" id="${escapeHTML(product.id)}" data-reveal>
       <a href="${url}" class="product-photo" aria-label="View ${escapeHTML(product.name)}">
@@ -139,6 +139,63 @@ function setupCatalog(container) {
   }
 }
 
+
+function isMensProduct(product) {
+  return product.audience?.some(value => value === "men" || value === "boys") === true;
+}
+
+function setupMensCatalog(container) {
+  const items = products.filter(isMensProduct);
+  const lookButtons = [...document.querySelectorAll("[data-mens-looks] button")];
+  const categorySelect = document.querySelector("[data-mens-category]");
+  const sort = document.querySelector("[data-mens-sort]");
+  const results = document.querySelector("[data-mens-results]");
+  const params = new URLSearchParams(location.search);
+  const looks = ["all", "black", "silver", "gold"];
+  let selectedLook = looks.includes(params.get("style")) ? params.get("style") : "all";
+
+  for (const category of [...new Set(items.map(product => product.category))]) {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categorySelect.append(option);
+  }
+  if ([...categorySelect.options].some(option => option.value === params.get("category"))) categorySelect.value = params.get("category");
+  if ([...sort.options].some(option => option.value === params.get("sort"))) sort.value = params.get("sort");
+
+  function render(updateURL = false) {
+    document.body.dataset.look = selectedLook;
+    lookButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.look === selectedLook)));
+    const visible = items.filter(product => (selectedLook === "all" || product.mensStyles?.includes(selectedLook)) &&
+      (categorySelect.value === "All" || product.category === categorySelect.value));
+    if (sort.value !== "featured") {
+      const direction = sort.value === "price-low" ? 1 : -1;
+      visible.sort((a, b) => {
+        if (!Number.isFinite(a.sellingPrice)) return Number.isFinite(b.sellingPrice) ? 1 : 0;
+        if (!Number.isFinite(b.sellingPrice)) return -1;
+        return direction * (a.sellingPrice - b.sellingPrice);
+      });
+    }
+    results.textContent = visible.length + (visible.length === 1 ? " style" : " styles");
+    renderCards(container, visible);
+    if (!visible.length) container.innerHTML = '<p class="empty-state">No products in this selection yet. Choose another finish or category.</p>';
+    if (updateURL) {
+      if (selectedLook === "all") params.delete("style"); else params.set("style", selectedLook);
+      if (categorySelect.value === "All") params.delete("category"); else params.set("category", categorySelect.value);
+      if (sort.value === "featured") params.delete("sort"); else params.set("sort", sort.value);
+      history.replaceState(null, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+    }
+  }
+  lookButtons.forEach(button => button.addEventListener("click", () => {
+    selectedLook = button.dataset.look;
+    render(true);
+  }));
+  categorySelect.addEventListener("change", () => render(true));
+  sort.addEventListener("change", () => render(true));
+  document.querySelector("[data-mens-controls]").hidden = false;
+  render();
+}
+
 function setupGallery(container, photos) {
   const viewer = container.querySelector(".gallery-main");
   const photo = viewer.querySelector("img");
@@ -184,6 +241,13 @@ function renderDetail(container) {
     container.innerHTML = '<h1>Find your <em>piece.</em></h1><p>This product link is incomplete or the piece is no longer in the catalogue.</p><a class="button" href="products.html">Browse collections <span class="arrow" aria-hidden="true"></span></a>';
     return;
   }
+  const mensContext = params.get("collection") === "men" && isMensProduct(product);
+  if (mensContext) {
+    document.body.classList.add("mens-page");
+    document.body.dataset.look = "all";
+    document.querySelectorAll("#primary-nav a[aria-current]").forEach(link => link.removeAttribute("aria-current"));
+    document.querySelector('#primary-nav a[href="men.html"]')?.setAttribute("aria-current", "page");
+  }
   document.title = `${product.name} | House of Jewels`;
   document.querySelector('meta[name="description"]').content = product.description;
   const name = escapeHTML(product.name);
@@ -194,12 +258,12 @@ function renderDetail(container) {
     </button>`).join("");
   const specs = Object.entries(product.details).map(([label, value]) =>
     `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join("");
-  const related = products.filter(item => item.id !== product.id)
+  const related = products.filter(item => item.id !== product.id && (!mensContext || isMensProduct(item)))
     .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
     .slice(0, 3);
 
   container.innerHTML = `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="products.html">Collections</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(product.name)}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="${mensContext ? "men.html" : "products.html"}">${mensContext ? "Men &amp; Boys" : "Collections"}</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHTML(product.name)}</span></nav>
     <article class="detail-grid">
       <div class="gallery">
         <button class="gallery-main" type="button" aria-label="Enlarge product photo">
@@ -230,7 +294,7 @@ function renderDetail(container) {
 const header = document.querySelector(".site-header");
 const toggle = header.querySelector(".menu-toggle");
 const nav = header.querySelector("#primary-nav");
-const mobile = matchMedia("(max-width: 840px)");
+const mobile = matchMedia("(max-width: 960px)");
 
 function setMenu(open) {
   toggle.setAttribute("aria-expanded", String(open));
@@ -257,6 +321,8 @@ const featured = document.querySelector("[data-featured]");
 if (featured) renderCards(featured, products.slice(0, 5));
 const catalog = document.querySelector("[data-catalog]");
 if (catalog) setupCatalog(catalog);
+const mensCatalog = document.querySelector("[data-mens-catalog]");
+if (mensCatalog) setupMensCatalog(mensCatalog);
 const detail = document.querySelector("[data-product-detail]");
 if (detail) renderDetail(detail);
 observeReveals();
